@@ -20,6 +20,12 @@ describe MtHelpers do
     hash[1].should eq("bar")
   end
 
+  it "works on set" do
+    set = SafeSet(String).new(1000)
+    set << "bar"
+    set.to_a.first.should eq("bar")
+  end
+
   it "works on hash with block" do
     hash = SafeHash(Int32, Array(String)).new { |h, k| h[k] = Array(String).new }
     hash[1] << "test"

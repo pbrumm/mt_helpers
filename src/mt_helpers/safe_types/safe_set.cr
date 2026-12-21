@@ -7,6 +7,11 @@ class SafeSet(T)
     @synchronize_lock = Mutex.new(:reentrant)
   end
 
+  def initialize(initial_capacity = nil) forall T
+    @inner = Set(T).new(initial_capacity)
+    @synchronize_lock = Mutex.new(:reentrant)
+  end
+
   macro method_missing(call)
     synchronize do
       @inner.{{call}}
