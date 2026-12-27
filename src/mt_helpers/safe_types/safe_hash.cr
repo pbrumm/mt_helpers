@@ -7,8 +7,8 @@ class SafeHash(K, V)
     @synchronize_lock = Mutex.new(:reentrant)
   end
 
-  def initialize(initial_capacity = nil) forall K, V
-    @inner = Hash(K, V).new(initial_capacity)
+  def initialize(initial_capacity : Int32? = nil) forall K, V
+    @inner = Hash(K, V).new(initial_capacity: initial_capacity)
     @synchronize_lock = Mutex.new(:reentrant)
   end
 
